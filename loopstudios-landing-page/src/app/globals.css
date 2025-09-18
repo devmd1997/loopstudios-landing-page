@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-white: #fff;
+  --color-black: #000;
+
+  --color-grey-200: #D8D8D8;
+
+  --color-blue-100: #E5EAF1;
+  --color-blue-50: #F6FAFF;
+
+  --font-alata: 'Alata', sans-serif;
+  --font-josefin: 'Josefin Sans', sans-serif;
+
+  --text-display: 72px;
+  --text-xxxl: 48px;
+  --text-xxl: 40px;
+  --text-xl: 32px;
+  --text-lg: 24px;
+  --text-base: 15px;
+  --text-sm: 14px;
+
+  /* Spacing */
+  --spacing: 8px;
+
+  --breakpoint-sm: 375px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1440px;
+
+  --radius-sm: 10px;
+  --radius-md: 15px;
+  --radius-lg: 25px;
+}
+
+@utility text-preset-1 {
+  font-family: var(--font-josefin);
+  font-size: var(--text-display);
+  line-height: 100%;
+  letter-spacing: 0px;
+  font-weight: 300;
+}
+
+@utility text-preset-2 {
+  font-family: var(--font-josefin);
+  font-size: var(--text-xxxl);
+  line-height: 100%;
+  letter-spacing: 0px;
+  font-weight: 300;
+}
+
+@utility text-preset-3 {
+  font-family: var(--font-josefin);
+  font-size: var(--text-xxl);
+  line-height: 100%;
+  letter-spacing: 0px;
+  font-weight: 300;
+}
+
+@utility text-preset-4 {
+  font-family: var(--font-josefin);
+  font-size: var(--text-xl);
+  line-height: 100%;
+  letter-spacing: 0px;
+  font-weight: 300;
+}
+
+@utility text-preset-5 {
+  font-family: var(--font-josefin);
+  font-size: var(--text-lg);
+  line-height: 100%;
+  letter-spacing: 0px;
+  font-weight: 300;
+}
+
+@utility text-preset-6 {
+  font-family: var(--font-alata);
+  font-size: var(--text-base);
+  line-height: 165%;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+@utility text-preset-7 {
+  font-family: var(--font-alata);
+  font-size: var(--text-sm);
+  line-height: 100%;
+  letter-spacing: 5px;
+  font-weight: 400;
+}
+
+@layer base {
+  nav {
+    @apply flex flex-row items-center justify-between;
+  }
+
+  header {
+    @apply relative w-full flex flex-col px-3 py-5 md:px-10 md:py-8 lg:px-20  h-[650px] left-1/2 -translate-x-1/2 top-0;
+    @apply bg-black/50 bg-[url('/mobile/image-hero.jpg')] md:bg-[url('/desktop/image-hero.jpg')] bg-cover bg-center bg-blend-overlay;
+  }
+
+  h1 {
+    @apply text-preset-3 md:text-preset-1 uppercase;
+  }
+
+  h2 {
+    @apply text-preset-4 md:text-preset-2 uppercase;
+  }
+
+  p {
+    @apply text-preset-6;
+  }
+
+  main {
+    @apply flex flex-col px-3 py-5 md:px-10 md:py-8 lg:px-20 gap-10;
+  }
+
+  footer {
+    @apply bg-black flex flex-col py-7 md:py-6 px-7 md:px-8 lg:px-20 w-full;
+  }
+
+  aside {
+    @apply flex flex-col px-3 py-5 md:px-10 md:py-8 bg-black w-full h-screen z-40;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  li {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .header-content {
+    @apply w-full h-[383px] flex flex-col justify-between;
+  }
+
+  .header-title-container {
+    @apply flex px-2 py-1 border-2 border-white max-w-[650px];
+  }
+
+  .hero-links {
+    @apply flex flex-row items-center justify-center gap-2 py-1 max-lg:hidden;
+  }
+
+  .hero-links a {
+    @apply text-preset-6 text-white;
+  }
+
+  .menu-button {
+    @apply lg:hidden;
+  }
+
+  .about-container {
+    @apply flex flex-col gap-6 justify-center items-center lg:flex-row lg:w-full lg:items-start lg:justify-start lg:relative;
+  }
+
+  .about-container-description {
+    @apply flex flex-col gap-2 px-2 lg:py-5 lg:px-5 text-center lg:w-[541px] lg:bg-white lg:absolute lg:z-10 lg:right-0 lg:bottom-0;
+  }
+
+  .creation-section {
+    @apply flex flex-col gap-4 items-center justify-center;
+  }
+
+  .creation-header {
+    @apply lg:flex lg:flex-row lg:items-center lg:justify-between lg:w-full;
+  }
+
+  .creation-list {
+    @apply flex flex-col lg:flex-none lg:grid lg:grid-cols-4 gap-3 lg:gap-4 w-full;
+  }
+
+  .creation-item {
+    @apply w-full h-[120px] md:h-[120px] lg:h-[450px] cursor-pointer relative;
+  }
+
+  .creation-item span {
+    @apply absolute bottom-2 left-2 z-10; 
+  }
+
+  .see-all-button {
+    @apply border border-black text-preset-7 uppercase w-fit px-4 py-2;
+    @apply hover:bg-black hover:text-white;
+  }
+
+  .footer-container {
+    @apply flex flex-col md:grid md:grid-cols-2 gap-10 md:gap-3 items-center justify-center;
+  }
+
+  .footer-icons {
+    @apply flex flex-row items-center justify-center md:justify-end gap-2;
+  }
+
+  .footer-links {
+    @apply flex flex-col md:flex-row gap-2 text-white text-center text-preset-6 items-center justify-center md:justify-start md:text-left;
+  }
+
+  .nav-menu-container {
+    @apply flex flex-col gap-20 md:gap-15;
+  }
+
+  .nav-menu-header {
+    @apply flex flex-row items-center justify-between w-full;
+  }
+
+  .nav-menu-links {
+    @apply flex flex-col gap-3 text-white text-preset-5 text-left uppercase;
+  }
+}
