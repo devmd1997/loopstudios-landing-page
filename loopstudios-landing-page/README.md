@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Loopstudios Landing Page
+
+This project is a responsive landing page for Loopstudios, a fictional company specializing in virtual reality projects. It was built as a front-end coding challenge to showcase skills in modern web development technologies.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+
+## Overview
+
+The landing page is designed to be fully responsive, providing an optimal viewing experience across a wide range of devices, from mobile phones to desktops. It features several sections including a hero header, an "About" section, a gallery of "Creations", and a footer.
+
+## Features
+
+-   **Fully Responsive Design**: Adapts to mobile, tablet, and desktop screen sizes using a combination of CSS media queries, the `<picture>` element, and React hooks.
+-   **Interactive UI Elements**: Hover effects on creation items and links to enhance user experience.
+-   **Component-Based Architecture**: Built with reusable React components for maintainability and scalability.
+-   **Modern Styling**: Styled with Tailwind CSS, featuring a custom theme for colors, typography, and spacing defined in `globals.css`.
+
+## Tech Stack
+
+-   **Framework**: Next.js (with App Router)
+-   **Language**: TypeScript
+-   **Styling**: Tailwind CSS
+-   **UI Components**: React
+-   **Responsiveness**: Material-UI `useMediaQuery` hook for component-level responsive logic.
+
+## Project Structure
+
+The project follows a standard Next.js App Router structure.
+
+```
+/src
+├── app/
+│   └── globals.css   # Global styles, custom Tailwind theme and utilities
+├── components/
+│   ├── About.tsx     # Component for the "About" section
+│   └── Creations.tsx # Component for the "Our Creations" section
+└── ...
+```
+
+-   **`src/app/globals.css`**: This file contains all the global styles for the application. It uses Tailwind's `@theme` and `@utility` directives to define a custom design system, including colors, fonts, text presets, and spacing.
+-   **`src/components/`**: This directory holds the reusable React components.
+    -   **`About.tsx`**: Renders the "The Leader in Interactive VR" section. It uses the HTML `<picture>` element for art direction, serving different images for mobile and desktop viewports.
+    -   **`Creations.tsx`**: Renders the "Our Creations" grid. It dynamically maps over a list of creations and displays them. It uses the `useMediaQuery` hook from Material-UI to conditionally render elements and change image sources based on the screen size.
 
 ## Getting Started
 
-First, run the development server:
+To get a local copy up and running, follow these simple steps.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prerequisites
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+-   Node.js (v18.x or later recommended)
+-   npm, yarn, or pnpm
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Installation & Running
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1.  Clone the repository:
+    ```sh
+    git clone https://github.com/your-username/loopstudios-landing-page.git
+    ```
+2.  Navigate to the project directory:
+    ```sh
+    cd loopstudios-landing-page
+    ```
+3.  Install NPM packages:
+    ```sh
+    npm install
+    ```
+4.  Run the development server:
+    ```sh
+    npm run dev
+    ```
+5.  Open http://localhost:3000 with your browser to see the result.
